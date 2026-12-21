@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santa Sleigh Radar — a small NORAD / Nordic flight radar</title>
+<meta name="description" content="Santa Sleigh Radar: an ESP32-S3 400×300 reflective-screen Santa tracker that becomes a live Norway and Arctic flight radar for the rest of the year. 12 map views, AUTO + FOLLOW.">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1113" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="canonical" href="https://airdiode.github.io/Santa-Sleigh-Radar/en/">
+<link rel="alternate" hreflang="zh-Hans" href="https://airdiode.github.io/Santa-Sleigh-Radar/">
+<link rel="alternate" hreflang="en" href="https://airdiode.github.io/Santa-Sleigh-Radar/en/">
+<link rel="alternate" hreflang="x-default" href="https://airdiode.github.io/Santa-Sleigh-Radar/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="airdiode">
+<meta property="og:title" content="Santa Sleigh Radar">
+<meta property="og:description" content="A tiny no-app Santa tracker that becomes a live Norway and Arctic flight radar for the rest of the year.">
+<meta property="og:url" content="https://airdiode.github.io/Santa-Sleigh-Radar/en/">
+<meta property="og:image" content="https://airdiode.github.io/Santa-Sleigh-Radar/assets/og.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://airdiode.github.io/Santa-Sleigh-Radar/assets/og.png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="https://airdiode.github.io/en/"><img src="../assets/airdiode-mark.svg" alt="" width="28" height="28"><span>airdiode</span></a>
+    <nav class="nav" aria-label="Site navigation">
+      <a href="https://airdiode.github.io/en/">All products</a>
+      <a href="https://github.com/airdiode/Santa-Sleigh-Radar/releases">Releases</a>
+      <a class="lang" href="../" hreflang="zh-Hans" lang="zh-CN">中文</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">ESP32-S3 · 400×300 · 1-bit RLCD</p>
+    <h1>Santa Sleigh Radar</h1>
+    <p class="lede">A Santa tracker with no phone app. During the Christmas window it follows NORAD’s Santa route around the world; the rest of the year it is a desk radar for Norway and Arctic flights.</p>
+    <div class="cta">
+      <a class="btn primary" href="#download">Download v1.3.0</a>
+      <a class="btn" href="#screens">See the screens</a>
+    </div>
+    <ul class="hero-facts">
+      <li>No app or account</li><li>1-bit reflective display</li><li>12 manual map views</li><li>AUTO + FOLLOW</li><li>USB-C or battery power</li>
+    </ul>
+    <div class="hero-shot"><img src="../media/overview.webp" width="1600" height="479" alt="Three 400×300 screen previews: live flight fallback, NORAD trail, and Wi-Fi setup"></div>
+    <p class="hero-caption">Screen previews at the real 400×300 resolution, shown at 2×. Flight fallback / NORAD / Wi-Fi setup.</p>
+  </div>
+</section>
+
+<section class="section" id="dual">
+  <div class="wrap">
+    <p class="kicker">One device, two seasons</p>
+    <h2>One screen, two identities</h2>
+    <p class="lead">It is not only a Christmas toy. Outside the launch window it is still showing real flights.</p>
+    <div class="duo">
+      <article class="panel season">
+        <span class="tag">DEC 24 · switches itself</span>
+        <h3>Santa tracker</h3>
+        <p>At 19:00 Beijing time it switches from flights to NORAD’s Santa trail: next stop, coordinates, elapsed time, return countdown, and a 90-minute trail with up to 19 points. Updated about every 20 seconds.</p>
+      </article>
+      <article class="panel offseason">
+        <span class="tag">THE REST OF THE YEAR · FLIGHT FALLBACK</span>
+        <h3>Nordic airspace desk radar</h3>
+        <p>Always watching real ADS-B flights toward or from Norway and the Arctic: callsign, airports, cities, altitude, ground speed and trail. It prefers routes to Norway or above the Arctic Circle and refreshes about every 5 minutes. This is one chosen aircraft, not a local airport board.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="switch">
+  <div class="wrap">
+    <p class="kicker">The clock is the switch</p>
+    <h2>It changes by itself. No mode key.</h2>
+    <p class="lead">The data source depends on time only. BOOT changes the map view; it never changes the source.</p>
+    <ul class="timeline">
+      <li><span class="when">BEFORE DEC 24, 19:00</span><span><b>Live Norway / Arctic flights</b><span>The footer says <code>FLIGHT FALLBACK</code>; the bottom-right corner shows a <code>SANTA LIVE IN …</code> countdown.</span></span></li>
+      <li><span class="when">19:00 → DEC 25, ABOUT 18:14</span><span><b>AUTO: NORAD</b><span>It switches to the Santa trail. Only the official <code>id=Santa</code> entity is used. If NORAD fails inside the window, it will not substitute an ordinary flight.</span></span></li>
+      <li><span class="when">AFTER LANDING</span><span><b>Back to the flight radar</b><span>Norway / Arctic flights return to the screen; the bottom-right corner shows <code>SANTA TRACKING ENDED</code>.</span></span></li>
+    </ul>
+    <p class="note">The schedule is read from the NORAD root file on the device (2026: launch Dec 24 at 19:00 and land around Dec 25 at 18:14 Beijing time), not hard-coded as a date. Time comes from NTP and is shown in Beijing time.</p>
+  </div>
+</section>
+
+<section class="section" id="screens">
+  <div class="wrap">
+    <p class="kicker">The launch hour</p>
+    <h2>What the screen does at takeoff</h2>
+    <p class="lead">This is a simulation built from real coordinates, next stops and 90-minute trail points in the official 2026 route — not live footage. Four moments of the same one sleigh:</p>
+    <div class="shot-frame" style="margin-top:28px"><img src="../media/launch-window-2026-en.webp" width="1200" height="1121" loading="lazy" alt="Four simulated screens at 19:00, 19:15, 19:30 and 19:45 Beijing time: from the North Pole across the Russian Far East and the central Pacific to the South Pacific"></div>
+    <p class="caption">December 24, 2026, Beijing time. AUTO picks WORLD / ASIA / OCEANIA. Coordinates come from the official 2026 CZML; they are not hand-drawn.</p>
+    <div class="split" style="margin-top:42px">
+      <div>
+        <p class="kicker">At takeoff</p>
+        <h2>It begins as a quiet little radar</h2>
+        <p class="lead">At 19:00 the screen changes from flights to NORAD: <code>NEXT</code>, coordinates, <code>ELAPSED</code>, <code>RETURN</code> and <code>TRAIL 1</code> appear together. Every 60 seconds one trail point is added. The real data has one sleigh, not many Santas setting off at once.</p>
+      </div>
+      <div class="shot-stack">
+        <figure><img src="../media/launch-1900.webp" width="800" height="600" loading="lazy" alt="At 19:00 the star marker appears above the North Pole and TRAIL shows 1"><figcaption class="caption">19:00 · North Pole, <code>TRAIL 1</code></figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="views">
+  <div class="wrap">
+    <p class="kicker">12 maps, two ways to follow</p>
+    <h2>Map views that start from places you know</h2>
+    <p class="lead">Twelve fixed views, from WORLD to NORDIC, USA and EAST ASIA. Zoom in close or go back out to see the whole trail. Besides manual cycling there are two automatic modes.</p>
+    <div class="modes">
+      <div class="mode"><h3>AUTO</h3><p>Picks a familiar broad region from the current position. For a flight, it first tries a view that also contains both airports, otherwise a view containing the aircraft, otherwise WORLD. AUTO only uses the six broad regions.</p></div>
+      <div class="mode"><h3>FOLLOW</h3><p>Follows the last 90 minutes of trail. Among the 11 regional views (excluding WORLD) it requires a view that contains the current position, counts the trail points inside it, and keeps only views showing at least 40%. The highest count wins; ties go to the smaller, more local map; below 40% it shows WORLD.</p></div>
+    </div>
+    <ul class="chips" aria-label="Twelve fixed map views">
+      <li>WORLD</li><li>EUROPE</li><li>NORDIC</li><li>UK &amp; IRELAND</li><li>CENTRAL EUROPE</li><li>N.AMERICA</li><li>USA</li><li>CANADA</li><li>ARCTIC</li><li>ASIA</li><li>EAST ASIA</li><li>OCEANIA</li>
+    </ul>
+    <div class="shot-frame" style="margin-top:30px"><img src="../media/follow-vs-auto.webp" width="1400" height="717" loading="lazy" alt="Same moment and trail: AUTO picks ASIA, while FOLLOW picks the smaller EAST ASIA because both show the same number of trail points"></div>
+    <p class="caption">Same moment: AUTO → ASIA; FOLLOW → EAST ASIA. Both hold 10 of 19 trail points; the tie-break chooses the smaller view.</p>
+    <div class="shot-frame" style="margin-top:30px"><img src="../media/regional-views.webp" width="1600" height="1005" loading="lazy" alt="Overview of the 12 baked land masks, from WORLD and EUROPE to USA, CANADA, EAST ASIA and OCEANIA"></div>
+    <p class="caption">Land masks for all 12 fixed views (Natural Earth 1:50m), baked as 400×160 1-bit maps and drawn at 1:1 pixels.</p>
+  </div>
+</section>
+
+<section class="section" id="controls">
+  <div class="wrap">
+    <p class="kicker">Two buttons, no menus</p>
+    <h2>The controls are two keys</h2>
+    <p class="lead">Keys do not select a mode: the source is always chosen by time. BOOT only changes the map; KEY refreshes and sets up Wi-Fi.</p>
+    <table class="controls">
+      <thead><tr><th>Action</th><th>What happens</th></tr></thead>
+      <tbody>
+        <tr><td>Tap <kbd>BOOT</kbd></td><td>Next map view: <code>AUTO</code> → <code>FOLLOW</code> → <code>WORLD</code> → <code>EUROPE</code> → <code>NORDIC</code> → … → <code>OCEANIA</code> → <code>AUTO</code>. Manual views show <code>VIEW n/12</code>.</td></tr>
+        <tr><td>Hold <kbd>BOOT</kbd><br>about 1.5 s</td><td>Release to return immediately to <code>AUTO</code>.</td></tr>
+        <tr><td>Tap <kbd>KEY</kbd></td><td>Refresh the current source now (NORAD or flights).</td></tr>
+        <tr><td>Hold <kbd>KEY</kbd><br>about 5 s</td><td>Forget Wi-Fi, restart into the setup hotspot.</td></tr>
+      </tbody>
+    </table>
+    <p class="hintlist">Wi-Fi setup: the device creates a <code>SantaSleigh-XXYY</code> hotspot with password <code>12345678</code>. Join it, then open <code>http://192.168.4.1/</code> and enter a 2.4 GHz Wi-Fi on the English page. It reuses WeatherClock’s primary/backup Wi-Fi slots, so no reflash is needed when the router changes.</p>
+    <div class="split" style="margin-top:34px">
+      <div>
+        <p class="kicker">The screen</p>
+        <h2>1-bit, like a sheet of radar paper that is always on</h2>
+        <p class="lead">A 400×300 reflective display with no backlight; black-and-white stippled maps and trails. The UI is English and uses Spleen 2.3.0 native 6×12, 8×16 and 16×32 bitmap fonts: <strong>one glyph pixel is one screen pixel</strong>, with no scaling or stretching. Text, stars, snowflakes and aircraft are pixel primitives.</p>
+        <p class="note">Best near a window, a desk lamp or any bright light. Readable outdoors; it does not glow in the dark.</p>
+      </div>
+      <div class="shot-stack">
+        <figure><img src="../media/flight-live.webp" width="800" height="600" loading="lazy" alt="Nordic flight fallback screen: AUTO VIEW: EUROPE, UPS284 CGN to OSL, with altitude, speed, trail and airport labels"><figcaption class="caption">The Nordic airspace desk radar — a real flight fallback screen.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="download">
+  <div class="wrap">
+    <p class="kicker">Release v1.3.0 · 2026-12-21</p>
+    <h2>Download firmware and the manual</h2>
+    <div class="downloadbox">
+      <div>
+        <h2>Santa Sleigh Radar v1.3.0</h2>
+        <p>For Waveshare ESP32-S3-RLCD-4.2 (16 MB Flash / 8 MB PSRAM). This is a gift firmware for that known board, not a generic ESP32 installer.</p>
+        <div class="stack">
+          <a class="btn primary" href="https://github.com/airdiode/Santa-Sleigh-Radar/releases/tag/v1.3.0">GitHub Release v1.3.0</a>
+          <a class="btn" href="https://github.com/airdiode/Santa-Sleigh-Radar/releases/latest">Latest release</a>
+        </div>
+        <p class="checksum"><b>APP</b> 152b6573a685a11f280808b0539e79f3b7f68f3c4589426a0c2642c7b7c6c8a6<br><b>MERGED</b> eccbd339af4fae4f4b93c7571c4c83bc7d8012a5cd182b19a88281632f86d251</p>
+      </div>
+      <div>
+        <ul class="dl-list">
+          <li><strong>santa-sleigh-v1.3.0-release.zip</strong><br>Firmware, manuals, gift card, complete development manual and licences; <code>SHA256SUMS</code> at the root.</li>
+          <li><strong>santa_sleigh_v1.3.0_app.bin</strong><br>1.2 MB; write at <code>0x20000</code>, keeps Wi-Fi/NVS.</li>
+          <li><strong>santa_sleigh_v1.3.0_merged.bin</strong><br>16 MB full image; write at <code>0x0</code> for a new or erased board.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">This release channel carries only user-facing pages, previews and release files. It does <strong>not host source code</strong>. The release zip contains firmware, user/developer manuals and licences — no source, no build directory, no private Wi-Fi/NVS backup.</p>
+    <p class="caption">Do not flash the merged image to another kind of board. Firmware packages and SHA-256 are also in the GitHub Release.</p>
+  </div>
+</section>
+
+<section class="section" id="legal">
+  <div class="wrap">
+    <div class="legal">
+      <h3>Credits and licences</h3>
+      <p>This is a personal, non-commercial holiday gift project, <strong>not an official NORAD, U.S. Department of Defense or WeatherClock product</strong>, and not endorsed by them. The NORAD route comes from the data feed read by the official map; flights come from adsb.lol and routes from adsbdb. Both are unofficial web endpoints with no SLA.</p>
+      <p>Reused WeatherClock code (RLCD display driver, gzip, captive DNS, Wi-Fi/NVS layout and parts of the setup flow) is provided under the <em>ESP32-S3 RLCD 4.2 Weather Clock Non-Commercial Source License</em>, which allows personal, educational, research and other non-commercial use only. Other third-party licences are here:</p>
+      <ul>
+        <li><a href="../licenses/WeatherClock-LICENSE.txt">WeatherClock Non-Commercial License</a> · <a href="../licenses/WeatherClock-THIRD_PARTY_NOTICES.md">WeatherClock Third-Party Notices</a></li>
+        <li><a href="../licenses/THIRD_PARTY_NOTICES.md">Santa Sleigh Radar third-party sources</a></li>
+        <li><a href="../licenses/Spleen-BSD-2-Clause.txt">Spleen 2.3.0 bitmap fonts — BSD 2-Clause</a></li>
+        <li><a href="../licenses/QR-Code-Generator-MIT.txt">QR Code Generator — MIT</a></li>
+      </ul>
+      <p class="small">Natural Earth 1:50m land data is public domain. ESP-IDF and bundled components remain under their own licences. The software and data are provided as-is without warranty; do not use for real aviation navigation, operations or safety decisions.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span class="left">© 2026 JIANG HUI</span>
+    <a href="https://airdiode.github.io/en/">All products</a>
+    <a href="https://github.com/airdiode/Santa-Sleigh-Radar">GitHub</a>
+    <a href="https://www.godar.cn/">godar.cn</a>
+    <a href="../" hreflang="zh-Hans" lang="zh-CN">中文</a>
+  </div>
+</footer>
+</body>
+</html>

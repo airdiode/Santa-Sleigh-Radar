@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Santa Sleigh Radar">
+  <rect width="64" height="64" rx="14" fill="#fbf7ee" stroke="#e3dac9" stroke-width="1.2"/>
+  <circle cx="32" cy="29" r="17" fill="none" stroke="#1f7573" stroke-width="2" opacity=".28"/>
+  <circle cx="32" cy="29" r="8.5" fill="none" stroke="#1f7573" stroke-width="2" opacity=".5"/>
+  <g fill="none" stroke="#1f7573" stroke-width="2.7" stroke-linecap="round">
+    <path d="M32 11v36M14 29h36M19.3 16.3l25.4 25.4M44.7 16.3 19.3 41.7"/>
+  </g>
+  <circle cx="32" cy="29" r="5.2" fill="#b4232d"/>
+  <circle cx="32" cy="29" r="1.8" fill="#fff8ef"/>
+  <path d="M15 51h34" stroke="#1f7573" stroke-width="2.4" stroke-linecap="round" opacity=".65"/>
+  <path d="M15 51h9M42 51h7" stroke="#b4232d" stroke-width="2.4" stroke-linecap="round"/>
+</svg>
