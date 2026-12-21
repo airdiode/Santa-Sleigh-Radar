@@ -166,3 +166,7 @@ kbd { display: inline-block; font-family: var(--mono); font-size: 12px; font-wei
   .controls td:first-child { white-space: normal; }
   .controls th, .controls td { padding-right: 8px; }
 }
+
+/* Real hardware photo */
+.photo-frame { margin: 30px 0 0; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: var(--cream); box-shadow: var(--shadow); }
+.photo-frame img { display: block; width: 100%; height: auto; }

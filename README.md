@@ -17,7 +17,7 @@ Wi-Fi/NVS backups. Firmware packages are attached to GitHub Releases.
 - `index.html` — Chinese product page (default)
 - `en/index.html` — English product page
 - `style.css` — page styles (light/dark, responsive)
-- `media/` — optimized preview images
+- `media/` — optimized preview images and the real-device photo
 - `assets/` — product icon, airdiode mark, social card
 - `licenses/` — third-party licences and notices
 - `og.html` — source for `assets/og.png` (not linked from the site)
