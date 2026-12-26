@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>圣诞老人雷达 — Santa Sleigh Radar</title>
-<meta name="description" content="圣诞老人雷达 Santa Sleigh Radar：ESP32-S3 400×300 单色反射屏。圣诞季自动追踪 NORAD 的 Santa，其他时间显示挪威/北极真实航班；12 个地图视角与 AUTO / FOLLOW 自动选图。">
+<meta name="description" content="圣诞老人雷达 Santa Sleigh Radar：ESP32-S3 400×300 单色反射屏。圣诞季追踪 NORAD 的 Santa；平时是本地 ADS-B 空中雷达，还有空间站轨迹与下一次可见过境、SKY TODAY 日月与实况天气，四页每 30 秒自动轮播。">
 <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1113" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="airdiode">
 <meta property="og:title" content="圣诞老人雷达 — Santa Sleigh Radar">
-<meta property="og:description" content="一台不需要手机 App 的圣诞老人追踪器；圣诞季之外，是一块看挪威与北极航班的桌面雷达。">
+<meta property="og:description" content="一台不需要手机 App 的圣诞老人追踪器。圣诞季跟着 NORAD 的 Santa 环游世界；平时看附近真实飞机、空间站过境、日出日落与实况天气。">
 <meta property="og:url" content="https://airdiode.github.io/Santa-Sleigh-Radar/">
 <meta property="og:image" content="https://airdiode.github.io/Santa-Sleigh-Radar/assets/og.png">
 <meta property="og:locale" content="zh_CN">
@@ -42,44 +42,44 @@
   <div class="wrap">
     <p class="eyebrow">ESP32-S3 · 400×300 · 1-bit RLCD</p>
     <h1>圣诞老人雷达 <span class="en" lang="en">Santa Sleigh Radar</span></h1>
-    <p class="lede">一台不用手机 App 的圣诞老人追踪器。圣诞季，它跟着 NORAD 的 Santa 轨迹环游世界；其他时间，它是一块看挪威与北极航班的桌面雷达。</p>
+    <p class="lede">一台不用手机 App 的圣诞老人追踪器。圣诞季，它跟着 NORAD 的 Santa 轨迹环游世界；平时，它是一台扫描附近真实飞机的本地空中雷达，还带空间站轨迹、下一次可见过境、日月信息、当前天气和每 30 秒自动轮播的四页。</p>
     <div class="cta">
-      <a class="btn primary" href="#download">下载 v1.3.0</a>
+      <a class="btn primary" href="#download">下载 v1.6.0</a>
       <a class="btn" href="#photo">看实拍</a>
       <a class="btn" href="#screens">屏幕细节</a>
     </div>
     <ul class="hero-facts">
-      <li>无需 App / 账号</li><li>1-bit 反射屏</li><li>12 个手动地图视角</li><li>AUTO + FOLLOW</li><li>USB-C / 板载电池供电</li>
+      <li>无需 App / 账号</li><li>1-bit 反射屏</li><li>本地 ADS-B 雷达</li><li>空间站可见过境</li><li>SKY TODAY 实况天气</li><li>30 秒自动轮播</li>
     </ul>
-    <div class="hero-shot"><img src="media/overview.webp" width="1600" height="479" alt="三张 400×300 屏幕预览：实时航班兜底、NORAD 轨迹与 Wi-Fi 配网"></div>
-    <p class="hero-caption">界面预览（400×300 实机分辨率，已放大两倍显示）。航班／NORAD／配网三张画面。</p>
+    <div class="hero-shot"><img src="media/overview-v160.webp" width="1280" height="340" alt="三张 400×300 屏幕预览：本地空中雷达、空间站全球轨迹、SKY TODAY 当前天气"></div>
+    <p class="hero-caption">界面预览（400×300 实机分辨率，已放大两倍显示）。本地空中雷达／空间站轨迹／SKY TODAY。</p>
   </div>
 </section>
 
 <section class="section" id="photo">
   <div class="wrap">
     <figure class="photo-frame">
-      <img src="media/device-photo-1600.webp" srcset="media/device-photo-800.webp 800w, media/device-photo-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 1012px" width="1600" height="1067" loading="lazy" alt="实拍：一块奶黄色外壳的 ESP32-S3 反射屏设备摆在电子元件之间，屏幕显示 FLIGHT FALLBACK、VIEW 9/12: ARCTIC 和航班 UAL83 DEL 到 EWR">
+      <img src="media/device-photo-1600.webp" srcset="media/device-photo-800.webp 800w, media/device-photo-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 1012px" width="1600" height="1067" loading="lazy" alt="实拍：一块奶黄色外壳的 ESP32-S3 反射屏设备摆在电子元件之间，屏幕显示旧版 FLIGHT FALLBACK、VIEW 9/12: ARCTIC 和航班 UAL83 DEL 到 EWR">
     </figure>
-    <p class="caption">实拍 · 2026-12-21 12:23。屏幕是 <code>VIEW 9/12: ARCTIC</code>：UAL83 DEL → EWR（New Delhi → New York），850 km/h、11,582 m、TRACK 301，右下角 <code>SANTA LIVE IN 3D 06H</code>。</p>
+    <p class="caption">实拍 · 2026-12-21（当时固件 v1.3.0）。屏幕是 <code>VIEW 9/12: ARCTIC</code>：UAL83 DEL → EWR（New Delhi → New York），850 km/h、11,582 m、TRACK 301，右下角 <code>SANTA LIVE IN 3D 06H</code>。</p>
   </div>
 </section>
 
 <section class="section" id="dual">
   <div class="wrap">
     <p class="kicker">One device, two seasons</p>
-    <h2>一块屏幕，两个身份</h2>
-    <p class="lead">它不只是一个圣诞玩具。起飞窗口外，它仍然在显示真实世界的航班。</p>
+    <h2>一块屏幕，两个季节</h2>
+    <p class="lead">它不只是一个圣诞玩具。圣诞窗口外，它是看附近真实飞机的本地雷达，还有三张天天可看的桌面信息页。</p>
     <div class="duo">
       <article class="panel season">
         <span class="tag">12 月 24 日 · 自动切换</span>
         <h3>圣诞老人雷达</h3>
-        <p>到北京时间 19:00，它自动从航班切到 NORAD 的 Santa 轨迹：下一站、坐标、已飞时间、返回倒计时和最多 19 个点的 90 分钟航迹。约每 20 秒更新。</p>
+        <p>到北京时间 19:00，它自动切到 NORAD 的 Santa 轨迹：下一站、坐标、已飞时间、返回倒计时和最多 19 个点的 90 分钟航迹。约每 20 秒更新。AUTO、FOLLOW 和 12 个地图视角都还在。</p>
       </article>
       <article class="panel offseason">
-        <span class="tag">其他时间 · FLIGHT FALLBACK</span>
-        <h3>北欧空域桌面雷达</h3>
-        <p>一直在看挪威／北极方向的真实 ADS-B 航班：呼号、机场、城市、高度、地速和航迹。优先选飞往挪威或北极圈的航线，约 5 分钟自动更新。不是本地机场的完整航班表。</p>
+        <span class="tag">其他时间 · LOCAL RADAR</span>
+        <h3>附近 100 NM 的空中雷达</h3>
+        <p>以公网 IP 得到的城市级位置为中心，扫描 adsb.lol 的实时 ADS-B 飞机：旋转扫描线、最多 12 架、右侧 SWEEP HIT 面板给出呼号、机型、高度、速度、距离、方位/航迹和航线。约每 5 分钟自动更新。不是本地机场的完整航班表。</p>
       </article>
     </div>
   </div>
@@ -89,13 +89,56 @@
   <div class="wrap">
     <p class="kicker">The clock is the switch</p>
     <h2>它自己换片，不用按模式</h2>
-    <p class="lead">数据源只由时间决定；BOOT 只切换地图，不会改变数据源。</p>
+    <p class="lead">数据源只由时间决定。窗口内 BOOT 只切地图；窗口外 BOOT 切四个日常页面，没人操作时还会自动轮播。</p>
     <ul class="timeline">
-      <li><span class="when">12 月 24 日 19:00 前</span><span><b>挪威 / 北极实时航班</b><span>下方显示 <code>FLIGHT FALLBACK</code>，右下角是 <code>SANTA LIVE IN …</code> 的倒计时。</span></span></li>
+      <li><span class="when">12 月 24 日 19:00 前</span><span><b>本地空中雷达</b><span>用公网 IP 得到城市级位置，扫描 100 NM 内的真实飞机。右下角显示 <code>SANTA LIVE IN …</code> 的下次排期倒计时（如有）。</span></span></li>
       <li><span class="when">19:00 → 12 月 25 日约 18:14</span><span><b>AUTO: NORAD</b><span>自动切到圣诞老人轨迹。只采用 <code>id=Santa</code> 的官方实体；窗口内即使 NORAD 出错，也不会用普通航班顶替。</span></span></li>
-      <li><span class="when">落地之后</span><span><b>回到桌面航班雷达</b><span>重新以挪威 / 北极航班兜底，右下角显示 <code>SANTA TRACKING ENDED</code>。</span></span></li>
+      <li><span class="when">落地之后</span><span><b>回到本地空中雷达</b><span>四页日常界面恢复，并开始每 30 秒自动轮播；右下角不再画 Santa 航迹。</span></span></li>
     </ul>
     <p class="note">时间表由设备每次从 NORAD 根表读取（2026 年为 12 月 24 日 19:00 起飞、12 月 25 日 18:14 左右返回），不是写死的日期。时间来自 NTP，按北京时间显示。</p>
+  </div>
+</section>
+
+<section class="section" id="daily">
+  <div class="wrap">
+    <p class="kicker">Off-season · four pages</p>
+    <h2>平时四页，30 秒自动轮播</h2>
+    <p class="lead">窗口外如果没人按键，每 30 秒从本地雷达自动切到休季说明、空间站页和 SKY TODAY，再回到本地雷达。短按 BOOT 可以停在你选的页面，并重新开始 30 秒计时；短按 KEY 也会重新计时。</p>
+    <div class="ways four">
+      <div class="way"><b>LOCAL RADAR</b><span>100 NM 内的本地 ADS-B 飞机，旋转扫描线与 SWEEP HIT 面板。</span></div>
+      <div class="way"><b>OFF SEASON</b><span>完整 WORLD 地图与下一次圣诞窗口的预计倒计时。</span></div>
+      <div class="way"><b>SPACE STATIONS</b><span>ISS / 中国空间站轨迹、昼夜线、下一次可见过境和轨道数据。</span></div>
+      <div class="way"><b>SKY TODAY</b><span>日期时间、日出日落、月相、当前天气和粗略的霞光提示。</span></div>
+    </div>
+    <div class="split" style="margin-top:42px">
+      <div class="shot-frame"><img src="media/local-radar.png" width="800" height="600" loading="lazy" alt="本地空中雷达 400×300 预览：GUANGZHOU 附近 100 NM，旋转扫描线，右侧 SWEEP HIT 面板显示 CES9657"></div>
+      <div>
+        <p class="kicker">Local radar</p>
+        <h2>附近 100 NM 的真实天空</h2>
+        <p class="lead">以公网 IP 的城市级近似位置为中心，向 adsb.lol 请求 100 NM（185 km）内的真实 ADS-B 飞机；按距离排序，最多同时画最近 12 架。旋转扫描线扫过飞机时，右侧显示呼号、机型、注册号、高度、速度、距离、方位/航迹和航线。</p>
+        <p class="note">位置是城市级近似，不是 GPS，也不写进 NVS。飞机列表约每 5 分钟更新；没有结果时等 10 分钟再找，短按 KEY 可立即刷新。</p>
+      </div>
+    </div>
+    <div class="split reverse" style="margin-top:42px">
+      <div>
+        <p class="kicker">Space stations</p>
+        <h2>ISS 与天和，来自轨道的现在时</h2>
+        <p class="lead">固定 WORLD 地图上用实线（ISS）和虚线（中国空间站天和）画完整一圈轨迹。夜侧用点阵铺底，<code>SUN</code> 标记太阳直射点；还会算出未来 7 天的下一次可见过境：日期、最大仰角、方位、时长和倒计时。</p>
+        <p class="lead">每站还显示 <code>SUNLIT</code> / <code>SHADOW</code>、轨道周期、每天圈数、在轨天数、TLE 累计圈号和 TLE 年龄。位置由 CelesTrak TLE 在板端用 SGP4 推算，约每 2 小时刷新。</p>
+        <p class="note">过境按公网 IP 的城市级位置计算，只算最高仰角 ≥10°、当地太阳高度 ≤-6° 且卫星受光的过境；不是正式天文台预报。</p>
+      </div>
+      <div class="shot-frame"><img src="media/space-stations.png" width="800" height="600" loading="lazy" alt="空间站全球轨迹界面 400×300 预览：WORLD 地图上太阳直射点、夜侧点阵、ISS 和 CSS 轨迹，下方显示下一次可见过境和轨道详情"></div>
+    </div>
+    <div class="split" style="margin-top:42px">
+      <div class="shot-frame"><img src="media/sky-today.png" width="800" height="600" loading="lazy" alt="SKY TODAY 400×300 预览：日期时间、日出日落、月相名称与百分比、当前天气和 GLOW HINT"></div>
+      <div>
+        <p class="kicker">SKY TODAY</p>
+        <h2>今天的天，今天的光</h2>
+        <p class="lead">日期、秒级北京时间、当天日出 / 日落 / 白昼长度 / 太阳正午，月相名称、照明百分比、月龄和月升月落；还有 Open-Meteo 的当前天气：温度、体感、湿度、风与阵风、能见度、低/中/高云量、降水和气压。</p>
+        <p class="lead">它只读 <code>current</code>，没有逐小时或逐日预报。页面里的 <code>GLOW HINT 0–100</code> 是按当前云层、能见度、湿度和降水估的启发式提示，标着 <code>CURRENT-SKY HEURISTIC</code>；不是可靠的朝霞晚霞预报。</p>
+        <p class="note">日出日落与月相由本地计算，月升月落来自 MET Norway。月相区只留文字和百分比，不做月面小图。</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -110,7 +153,7 @@
       <div>
         <p class="kicker">At takeoff</p>
         <h2>从一件平静的雷达开始</h2>
-        <p class="lead">19:00 的那一秒，屏幕从航班换成 NORAD：<code>NEXT</code>、经纬度、<code>ELAPSED</code>、<code>RETURN</code> 和 <code>TRAIL 1</code> 一同出现。之后每 60 秒，轨迹增长一个点。真实数据只有一架雪橇；不是很多个圣诞老人同时出发。</p>
+        <p class="lead">19:00 的那一秒，屏幕从本地空中雷达换成 NORAD：<code>NEXT</code>、经纬度、<code>ELAPSED</code>、<code>RETURN</code> 和 <code>TRAIL 1</code> 一同出现。之后每 60 秒，轨迹增长一个点。真实数据只有一架雪橇；不是很多个圣诞老人同时出发。</p>
       </div>
       <div class="shot-stack">
         <figure><img src="media/launch-1900.webp" width="800" height="600" loading="lazy" alt="19:00 起飞瞬间，北极点上方出现圣诞老人标记，TRAIL 1"><figcaption class="caption">19:00 · 北极点，<code>TRAIL 1</code></figcaption></figure>
@@ -123,9 +166,9 @@
   <div class="wrap">
     <p class="kicker">12 maps, two ways to follow</p>
     <h2>地图视角，从你熟悉的地方看</h2>
-    <p class="lead">12 个固定视角从 WORLD 到 NORDIC、USA、EAST ASIA，既能把镜头拉近，也能把整条航迹放回去。除了手动循环，还有两个自动模式。</p>
+    <p class="lead">12 个固定视角只在 NORAD 圣诞模式里使用，从 WORLD 到 NORDIC、USA、EAST ASIA。除了 BOOT 手动循环，还有 AUTO 和 FOLLOW 两种自动选图。</p>
     <div class="modes">
-      <div class="mode"><h3>AUTO</h3><p>按当前位置选熟悉的大区。航班优先同时包住飞机和起降机场的大区；都没有就显示 WORLD。AUTO 只从六个大区里选。</p></div>
+      <div class="mode"><h3>AUTO</h3><p>按 Santa 当前的位置选熟悉的大区，只从六个大区里选。</p></div>
       <div class="mode"><h3>FOLLOW</h3><p>追着最近 90 分钟航迹。除 WORLD 外的 11 个区域视角里，选包含当前位置且覆盖轨迹点最多的；覆盖至少 40% 才入围，平手取更小的地图，都不足 40% 就回 WORLD。</p></div>
     </div>
     <ul class="chips" aria-label="12 个固定地图视角">
@@ -142,14 +185,16 @@
   <div class="wrap">
     <p class="kicker">Two buttons, no menus</p>
     <h2>操作只有两个键</h2>
-    <p class="lead">按键不过模式：数据源永远按时间自动切换。BOOT 只负责地图镜头，KEY 负责刷新和配网。</p>
+    <p class="lead">按键不选模式：数据源永远按时间自动切换。窗口内 BOOT 负责地图镜头，窗口外 BOOT 负责四个日常页面；KEY 负责刷新和配网。</p>
     <table class="controls">
       <thead><tr><th>操作</th><th>发生了什么</th></tr></thead>
       <tbody>
-        <tr><td>短按 <kbd>BOOT</kbd></td><td>下一张地图：<code>AUTO</code> → <code>FOLLOW</code> → <code>WORLD</code> → <code>EUROPE</code> → <code>NORDIC</code> → … → <code>OCEANIA</code> → 回到 <code>AUTO</code>。手动视角显示 <code>VIEW n/12</code>。</td></tr>
-        <tr><td>按住 <kbd>BOOT</kbd><br>约 1.5 秒</td><td>松开后立刻回到 <code>AUTO</code>。</td></tr>
-        <tr><td>短按 <kbd>KEY</kbd></td><td>马上刷新当前数据源（NORAD 或航班）。</td></tr>
+        <tr><td>短按 <kbd>BOOT</kbd><br><span class="tiny">NORAD 模式</span></td><td>下一张地图：<code>AUTO</code> → <code>FOLLOW</code> → <code>WORLD</code> → <code>EUROPE</code> → … → <code>OCEANIA</code> → 回到 <code>AUTO</code>。手动视角显示 <code>VIEW n/12</code>。</td></tr>
+        <tr><td>按住 <kbd>BOOT</kbd><br>约 1.5 秒</td><td>松开后立刻回到 <code>AUTO</code>（NORAD 模式）。</td></tr>
+        <tr><td>短按 <kbd>BOOT</kbd><br><span class="tiny">非圣诞期</span></td><td>下一页：本地雷达 → 休季说明页 → 空间站页 → SKY TODAY → 本地雷达；停在你选的页面并重新开始 30 秒计时。</td></tr>
+        <tr><td>短按 <kbd>KEY</kbd></td><td>马上刷新当前数据源，并重新开始非圣诞页面的 30 秒轮播计时。</td></tr>
         <tr><td>按住 <kbd>KEY</kbd><br>约 5 秒</td><td>清除 Wi-Fi，重启进入配网热点。</td></tr>
+        <tr><td><span class="tiny">非圣诞期</span><br>无操作</td><td>每 30 秒自动切到下一页。</td></tr>
       </tbody>
     </table>
     <p class="hintlist">配网：设备会开出 <code>SantaSleigh-XXYY</code> 热点，密码 <code>12345678</code>；连上后打开 <code>http://192.168.4.1/</code>，在英文页面填 2.4 GHz Wi-Fi。它复用 WeatherClock 的主／备用 Wi-Fi 槽位，换路由器不用重刷固件。</p>
@@ -157,11 +202,11 @@
       <div>
         <p class="kicker">The screen</p>
         <h2>1-bit，像一张永远在线的雷达纸</h2>
-        <p class="lead">400×300 反射屏，无背光；黑白点阵地图和轨迹。全英文界面使用 Spleen 2.3.0 的 6×12、8×16、16×32 原生点阵字，<strong>每个字模像素就是屏幕像素</strong>，没有缩放或拉伸。文字、星星、雪花、飞机都是像素图元。</p>
+        <p class="lead">400×300 反射屏，无背光；黑白点阵地图、轨迹和图标。全英文界面使用 Spleen 2.3.0 的 6×12、8×16、16×32 原生点阵字，<strong>每个字模像素就是屏幕像素</strong>，没有缩放或拉伸。</p>
         <p class="note">放在窗边、台灯下或任何明亮处。它在室外也读得出来；黑暗里不会发光。</p>
       </div>
       <div class="shot-stack">
-        <figure><img src="media/flight-live.webp" width="800" height="600" loading="lazy" alt="北欧航班兜底画面：AUTO VIEW: EUROPE，UPS284 CGN > OSL，含实时高度、速度、航迹与航点"><figcaption class="caption">「北欧空域桌面雷达」：真实航班兜底画面。</figcaption></figure>
+        <figure><img src="media/local-radar.png" width="800" height="600" loading="lazy" alt="本地空中雷达画面：GUANGZHOU 附近 100 NM，旋转扫描线，SWEEP HIT 面板显示 CES9657"><figcaption class="caption">本地空中雷达：100 NM 内的真实飞机。</figcaption></figure>
       </div>
     </div>
   </div>
@@ -169,23 +214,23 @@
 
 <section class="section" id="download">
   <div class="wrap">
-    <p class="kicker">Release v1.3.0 · 2026-12-21</p>
+    <p class="kicker">Release v1.6.0 · 2026-12-26</p>
     <h2>下载固件与说明书</h2>
     <div class="downloadbox">
       <div>
-        <h2>Santa Sleigh Radar v1.3.0</h2>
+        <h2>Santa Sleigh Radar v1.6.0</h2>
         <p>适用于 Waveshare ESP32-S3-RLCD-4.2（16 MB Flash / 8 MB PSRAM）。这是给一块已知硬件的单机礼物固件，不是通用 ESP32 安装包。</p>
         <div class="stack">
-          <a class="btn primary" href="https://github.com/airdiode/Santa-Sleigh-Radar/releases/tag/v1.3.0">GitHub Release v1.3.0</a>
+          <a class="btn primary" href="https://github.com/airdiode/Santa-Sleigh-Radar/releases/tag/v1.6.0">GitHub Release v1.6.0</a>
           <a class="btn" href="https://github.com/airdiode/Santa-Sleigh-Radar/releases/latest">最新发布</a>
         </div>
-        <p class="checksum"><b>APP</b> 152b6573a685a11f280808b0539e79f3b7f68f3c4589426a0c2642c7b7c6c8a6<br><b>MERGED</b> eccbd339af4fae4f4b93c7571c4c83bc7d8012a5cd182b19a88281632f86d251</p>
+        <p class="checksum"><b>ZIP</b> 4705804ca8ff0d40f102d2462cfcc001a465c745f162e3b7c9d1e715ca7ab943<br><b>APP</b> 05946fa756b945610bb8405b223c2a1aef47134c7bb2cdcc32b09f9a4aaf1706<br><b>MERGED</b> 0d5c0909605e8c321bd2772a05997590eaf40928273dc745afe2f907ee12bcb6</p>
       </div>
       <div>
         <ul class="dl-list">
-          <li><strong>santa-sleigh-v1.3.0-release.zip</strong><br>固件、说明书、礼物卡、完整开发手册与许可；根目录有 SHA256SUMS。</li>
-          <li><strong>santa_sleigh_v1.3.0_app.bin</strong><br>1.2 MB，写 <code>0x20000</code>，保留 Wi-Fi/NVS。</li>
-          <li><strong>santa_sleigh_v1.3.0_merged.bin</strong><br>16 MB 整片镜像，写 <code>0x0</code>；全新或清空的板子用它。</li>
+          <li><strong>santa-sleigh-v1.6.0-release.zip</strong><br>固件、说明书、礼物卡、完整开发手册与许可；根目录有 SHA256SUMS。</li>
+          <li><strong>santa_sleigh_v1.6.0_app.bin</strong><br>1.5 MB，写 <code>0x20000</code>，保留 Wi-Fi/NVS。</li>
+          <li><strong>santa_sleigh_v1.6.0_merged.bin</strong><br>16 MB 整片镜像，写 <code>0x0</code>；全新或清空的板子用它。</li>
         </ul>
       </div>
     </div>
@@ -198,15 +243,16 @@
   <div class="wrap">
     <div class="legal">
       <h3>关于来源与许可</h3>
-      <p>这是一个个人、非商业的节日礼物项目，<strong>不是 NORAD、美国国防部或 WeatherClock 的官方产品</strong>，也不代表任何机构背书。NORAD 路线来自官方地图页面读取的数据流；航班来自 adsb.lol，航线来自 adsbdb；两者都是没有 SLA 的网页内部接口。</p>
-      <p>复用的 WeatherClock 代码（RLCD 显示驱动、gzip、captive DNS、Wi-Fi/NVS 布局与部分配网流程）按 <em>ESP32-S3 RLCD 4.2 Weather Clock Non-Commercial Source License</em> 提供，仅允许个人、教育、研究和其他非商业用途。其他第三方许可见：</p>
+      <p>这是一个个人、非商业的节日礼物项目，<strong>不是 NORAD、美国国防部或 WeatherClock 的官方产品</strong>，也不代表任何机构背书。NORAD 路线来自官方地图页面读取的数据流；附近航班来自 adsb.lol、航线来自 adsbdb；空间站 TLE 来自 CelesTrak；当前天气来自 Open-Meteo（仅 <code>current</code> 区块；CC BY 4.0），月升月落来自 MET Norway（CC BY 4.0）。这些接口都没有 SLA。</p>
+      <p>复用的 WeatherClock 代码（RLCD 显示驱动、gzip、captive DNS、Wi-Fi/NVS 布局与部分配网流程）按 <em>ESP32-S3 RLCD 4.2 Weather Clock Non-Commercial Source License</em> 提供，仅允许个人、教育、研究和其他非商业用途。其他第三方许可：</p>
       <ul>
         <li><a href="licenses/WeatherClock-LICENSE.txt">WeatherClock Non-Commercial License</a> · <a href="licenses/WeatherClock-THIRD_PARTY_NOTICES.md">WeatherClock Third-Party Notices</a></li>
         <li><a href="licenses/THIRD_PARTY_NOTICES.md">Santa Sleigh Radar 的第三方来源说明</a></li>
+        <li><a href="licenses/TLE-SGP4-CPP-MIT.txt">SGP4 propagator (OrbitAR7/tle-sgp4-cpp) — MIT</a></li>
         <li><a href="licenses/Spleen-BSD-2-Clause.txt">Spleen 2.3.0 bitmap fonts — BSD 2-Clause</a></li>
         <li><a href="licenses/QR-Code-Generator-MIT.txt">QR Code Generator — MIT</a></li>
       </ul>
-      <p class="small">Natural Earth 1:50m land data is public domain. ESP-IDF and bundled components remain under their own licenses. 软件与数据按“现状”提供，不附带任何担保；不要用于真实航空导航、运营或安全决策。</p>
+      <p class="small">Natural Earth 1:50m land data is public domain. ESP-IDF and bundled components remain under their own licenses. <code>GLOW HINT</code> is this project’s own rough current-sky heuristic, not a forecast. 软件与数据按“现状”提供，不附带任何担保；不要用于真实航空导航、运营或安全决策。</p>
     </div>
   </div>
 </section>
