@@ -118,7 +118,7 @@ code { font-family: var(--mono); font-size: .9em; background: var(--line-soft); 
 .mode h3 { margin: 0 0 6px; font-family: var(--mono); font-size: 18px; color: var(--teal); }
 .mode p { color: var(--muted); font-size: 14.5px; }
 .ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
-.ways.four { grid-template-columns: repeat(4, 1fr); }
+.ways.five { grid-template-columns: repeat(5, 1fr); }
 .way { padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
 .way b { display: block; font-size: 15px; }
 .way span { color: var(--muted); font-size: 13px; }
@@ -162,7 +162,7 @@ kbd { display: inline-block; font-family: var(--mono); font-size: 12px; font-wei
   .split.reverse .shot-frame { order: 0; }
   .timeline li { grid-template-columns: 1fr; gap: 4px; }
   .ways { grid-template-columns: 1fr; }
-  .ways.four { grid-template-columns: 1fr; }
+  .ways.five { grid-template-columns: 1fr; }
   .downloadbox { padding: 26px; }
   .hero-shot { border-radius: 12px; }
   .controls td:first-child { white-space: normal; }

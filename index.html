@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>圣诞老人雷达 — Santa Sleigh Radar</title>
-<meta name="description" content="圣诞老人雷达 Santa Sleigh Radar：ESP32-S3 400×300 单色反射屏。圣诞季追踪 NORAD 的 Santa；平时是本地 ADS-B 空中雷达，还有空间站轨迹与下一次可见过境、SKY TODAY 日月与实况天气，四页每 30 秒自动轮播。">
+<meta name="description" content="圣诞老人雷达 Santa Sleigh Radar：ESP32-S3 400×300 单色反射屏。圣诞季追踪 NORAD 的 Santa；平时是本地 ADS-B 空中雷达、空间站轨迹与可见过境、SKY TODAY 天气日月，以及翻牌式日期时间与板载 SHTC3 温湿度；五页每 30 秒自动轮播。">
 <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1113" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="airdiode">
 <meta property="og:title" content="圣诞老人雷达 — Santa Sleigh Radar">
-<meta property="og:description" content="一台不需要手机 App 的圣诞老人追踪器。圣诞季跟着 NORAD 的 Santa 环游世界；平时看附近真实飞机、空间站过境、日出日落与实况天气。">
+<meta property="og:description" content="一台不需要手机 App 的圣诞老人追踪器。平时看附近真实飞机、空间站过境、日月天气，还有翻牌式时钟和板载温湿度。">
 <meta property="og:url" content="https://airdiode.github.io/Santa-Sleigh-Radar/">
 <meta property="og:image" content="https://airdiode.github.io/Santa-Sleigh-Radar/assets/og.png">
 <meta property="og:locale" content="zh_CN">
@@ -42,14 +42,14 @@
   <div class="wrap">
     <p class="eyebrow">ESP32-S3 · 400×300 · 1-bit RLCD</p>
     <h1>圣诞老人雷达 <span class="en" lang="en">Santa Sleigh Radar</span></h1>
-    <p class="lede">一台不用手机 App 的圣诞老人追踪器。圣诞季，它跟着 NORAD 的 Santa 轨迹环游世界；平时，它是一台扫描附近真实飞机的本地空中雷达，还带空间站轨迹、下一次可见过境、日月信息、当前天气和每 30 秒自动轮播的四页。</p>
+    <p class="lede">一台不用手机 App 的圣诞老人追踪器。圣诞季，它跟着 NORAD 的 Santa 轨迹环游世界；平时，它是一台扫描附近真实飞机的本地空中雷达，还有板载温湿度翻牌时钟、空间站轨迹、下一次可见过境、日月信息、当前天气和每 30 秒自动轮播的五页。</p>
     <div class="cta">
-      <a class="btn primary" href="#download">下载 v1.6.0</a>
+      <a class="btn primary" href="#download">下载 v1.7.0</a>
       <a class="btn" href="#photo">看实拍</a>
       <a class="btn" href="#screens">屏幕细节</a>
     </div>
     <ul class="hero-facts">
-      <li>无需 App / 账号</li><li>1-bit 反射屏</li><li>本地 ADS-B 雷达</li><li>空间站可见过境</li><li>SKY TODAY 实况天气</li><li>30 秒自动轮播</li>
+      <li>无需 App / 账号</li><li>1-bit 反射屏</li><li>本地 ADS-B 雷达</li><li>空间站可见过境</li><li>SKY TODAY 实况天气</li><li>翻牌时钟 + 板载温湿度</li><li>30 秒自动轮播</li>
     </ul>
     <div class="hero-shot"><img src="media/overview-v160.webp" width="1280" height="340" alt="三张 400×300 屏幕预览：本地空中雷达、空间站全球轨迹、SKY TODAY 当前天气"></div>
     <p class="hero-caption">界面预览（400×300 实机分辨率，已放大两倍显示）。本地空中雷达／空间站轨迹／SKY TODAY。</p>
@@ -89,11 +89,11 @@
   <div class="wrap">
     <p class="kicker">The clock is the switch</p>
     <h2>它自己换片，不用按模式</h2>
-    <p class="lead">数据源只由时间决定。窗口内 BOOT 只切地图；窗口外 BOOT 切四个日常页面，没人操作时还会自动轮播。</p>
+    <p class="lead">数据源只由时间决定。窗口内 BOOT 只切地图；窗口外 BOOT 切五个日常页面，没人操作时还会自动轮播。</p>
     <ul class="timeline">
       <li><span class="when">12 月 24 日 19:00 前</span><span><b>本地空中雷达</b><span>用公网 IP 得到城市级位置，扫描 100 NM 内的真实飞机。右下角显示 <code>SANTA LIVE IN …</code> 的下次排期倒计时（如有）。</span></span></li>
       <li><span class="when">19:00 → 12 月 25 日约 18:14</span><span><b>AUTO: NORAD</b><span>自动切到圣诞老人轨迹。只采用 <code>id=Santa</code> 的官方实体；窗口内即使 NORAD 出错，也不会用普通航班顶替。</span></span></li>
-      <li><span class="when">落地之后</span><span><b>回到本地空中雷达</b><span>四页日常界面恢复，并开始每 30 秒自动轮播；右下角不再画 Santa 航迹。</span></span></li>
+      <li><span class="when">落地之后</span><span><b>回到本地空中雷达</b><span>五页日常界面恢复，并开始每 30 秒自动轮播；右下角不再画 Santa 航迹。</span></span></li>
     </ul>
     <p class="note">时间表由设备每次从 NORAD 根表读取（2026 年为 12 月 24 日 19:00 起飞、12 月 25 日 18:14 左右返回），不是写死的日期。时间来自 NTP，按北京时间显示。</p>
   </div>
@@ -101,14 +101,15 @@
 
 <section class="section" id="daily">
   <div class="wrap">
-    <p class="kicker">Off-season · four pages</p>
-    <h2>平时四页，30 秒自动轮播</h2>
-    <p class="lead">窗口外如果没人按键，每 30 秒从本地雷达自动切到休季说明、空间站页和 SKY TODAY，再回到本地雷达。短按 BOOT 可以停在你选的页面，并重新开始 30 秒计时；短按 KEY 也会重新计时。</p>
-    <div class="ways four">
+    <p class="kicker">Off-season · five pages</p>
+    <h2>平时五页，30 秒自动轮播</h2>
+    <p class="lead">窗口外如果没人按键，每 30 秒从本地雷达自动切到休季说明、空间站页、SKY TODAY 和 SPLIT FLAP，再回到本地雷达。短按 BOOT 可以停在你选的页面，并重新开始 30 秒计时；短按 KEY 也会重新计时。</p>
+    <div class="ways five">
       <div class="way"><b>LOCAL RADAR</b><span>100 NM 内的本地 ADS-B 飞机，旋转扫描线与 SWEEP HIT 面板。</span></div>
       <div class="way"><b>OFF SEASON</b><span>完整 WORLD 地图与下一次圣诞窗口的预计倒计时。</span></div>
       <div class="way"><b>SPACE STATIONS</b><span>ISS / 中国空间站轨迹、昼夜线、下一次可见过境和轨道数据。</span></div>
       <div class="way"><b>SKY TODAY</b><span>日期时间、日出日落、月相、当前天气和粗略的霞光提示。</span></div>
+      <div class="way"><b>SPLIT FLAP</b><span>机场翻牌式日期时间与板载 SHTC3 的温湿度。</span></div>
     </div>
     <div class="split" style="margin-top:42px">
       <div class="shot-frame"><img src="media/local-radar.png" width="800" height="600" loading="lazy" alt="本地空中雷达 400×300 预览：GUANGZHOU 附近 100 NM，旋转扫描线，右侧 SWEEP HIT 面板显示 CES9657"></div>
@@ -137,6 +138,15 @@
         <p class="lead">日期、秒级北京时间、当天日出 / 日落 / 白昼长度 / 太阳正午，月相名称、照明百分比、月龄和月升月落；还有 Open-Meteo 的当前天气：温度、体感、湿度、风与阵风、能见度、低/中/高云量、降水和气压。</p>
         <p class="lead">它只读 <code>current</code>，没有逐小时或逐日预报。页面里的 <code>GLOW HINT 0–100</code> 是按当前云层、能见度、湿度和降水估的启发式提示，标着 <code>CURRENT-SKY HEURISTIC</code>；不是可靠的朝霞晚霞预报。</p>
         <p class="note">日出日落与月相由本地计算，月升月落来自 MET Norway。月相区只留文字和百分比，不做月面小图。</p>
+      </div>
+    </div>
+    <div class="split" style="margin-top:42px">
+      <div class="shot-frame"><img src="media/split-flap.png" width="800" height="600" loading="lazy" alt="SPLIT FLAP 400×300 预览：黑底白字翻牌显示 LOCAL TIME 21:08:00、SAT 26 DEC 2026，以及 TEMPERATURE 24.9C 和 HUMIDITY 31.6%"></div>
+      <div>
+        <p class="kicker">Split flap</p>
+        <h2>机场翻牌式：日期时间和板载温湿度</h2>
+        <p class="lead">黑底白字的大翻牌显示 <code>HH:MM:SS</code> 和日期，底部两块分别显示板载 SHTC3 的温度 / 湿度。只显示这些信息，不显示天气、月相或空间站。</p>
+        <p class="note">SHTC3 在 I²C <code>0x70</code>（SDA13 / SCL14），每 10 秒更新；它不依赖 Wi‑Fi、定位或 NTP。</p>
       </div>
     </div>
   </div>
@@ -214,23 +224,23 @@
 
 <section class="section" id="download">
   <div class="wrap">
-    <p class="kicker">Release v1.6.0 · 2026-12-26</p>
+    <p class="kicker">Release v1.7.0 · 2026-12-27</p>
     <h2>下载固件与说明书</h2>
     <div class="downloadbox">
       <div>
-        <h2>Santa Sleigh Radar v1.6.0</h2>
+        <h2>Santa Sleigh Radar v1.7.0</h2>
         <p>适用于 Waveshare ESP32-S3-RLCD-4.2（16 MB Flash / 8 MB PSRAM）。这是给一块已知硬件的单机礼物固件，不是通用 ESP32 安装包。</p>
         <div class="stack">
-          <a class="btn primary" href="https://github.com/airdiode/Santa-Sleigh-Radar/releases/tag/v1.6.0">GitHub Release v1.6.0</a>
+          <a class="btn primary" href="https://github.com/airdiode/Santa-Sleigh-Radar/releases/tag/v1.7.0">GitHub Release v1.7.0</a>
           <a class="btn" href="https://github.com/airdiode/Santa-Sleigh-Radar/releases/latest">最新发布</a>
         </div>
-        <p class="checksum"><b>ZIP</b> 4705804ca8ff0d40f102d2462cfcc001a465c745f162e3b7c9d1e715ca7ab943<br><b>APP</b> 05946fa756b945610bb8405b223c2a1aef47134c7bb2cdcc32b09f9a4aaf1706<br><b>MERGED</b> 0d5c0909605e8c321bd2772a05997590eaf40928273dc745afe2f907ee12bcb6</p>
+        <p class="checksum"><b>ZIP</b> 16d80c5e1ca838b955fae09ca882b1f708a8e88bf667ca63f9bda2af27f4dd06<br><b>APP</b> 28efd732ce07e046a91054e8f42a52d4f9409c00603dca315c55b09521400c0a<br><b>MERGED</b> e84716be6d2ee985db80f7a1bfd6b9293ba111f6bec432ac127804c5dc86a006</p>
       </div>
       <div>
         <ul class="dl-list">
-          <li><strong>santa-sleigh-v1.6.0-release.zip</strong><br>固件、说明书、礼物卡、完整开发手册与许可；根目录有 SHA256SUMS。</li>
-          <li><strong>santa_sleigh_v1.6.0_app.bin</strong><br>1.5 MB，写 <code>0x20000</code>，保留 Wi-Fi/NVS。</li>
-          <li><strong>santa_sleigh_v1.6.0_merged.bin</strong><br>16 MB 整片镜像，写 <code>0x0</code>；全新或清空的板子用它。</li>
+          <li><strong>santa-sleigh-v1.7.0-release.zip</strong><br>固件、说明书、礼物卡、完整开发手册与许可；根目录有 SHA256SUMS。</li>
+          <li><strong>santa_sleigh_v1.7.0_app.bin</strong><br>1.56 MB，写 <code>0x20000</code>，保留 Wi-Fi/NVS。</li>
+          <li><strong>santa_sleigh_v1.7.0_merged.bin</strong><br>16 MB 整片镜像，写 <code>0x0</code>；全新或清空的板子用它。</li>
         </ul>
       </div>
     </div>
@@ -243,7 +253,7 @@
   <div class="wrap">
     <div class="legal">
       <h3>关于来源与许可</h3>
-      <p>这是一个个人、非商业的节日礼物项目，<strong>不是 NORAD、美国国防部或 WeatherClock 的官方产品</strong>，也不代表任何机构背书。NORAD 路线来自官方地图页面读取的数据流；附近航班来自 adsb.lol、航线来自 adsbdb；空间站 TLE 来自 CelesTrak；当前天气来自 Open-Meteo（仅 <code>current</code> 区块；CC BY 4.0），月升月落来自 MET Norway（CC BY 4.0）。这些接口都没有 SLA。</p>
+      <p>这是一个个人、非商业的节日礼物项目，<strong>不是 NORAD、美国国防部或 WeatherClock 的官方产品</strong>，也不代表任何机构背书。NORAD 路线来自官方地图页面读取的数据流；附近航班来自 adsb.lol、航线来自 adsbdb；空间站 TLE 来自 CelesTrak；当前天气来自 Open-Meteo（仅 <code>current</code> 区块；CC BY 4.0），月升月落来自 MET Norway（CC BY 4.0），板载温湿度直接读 SHTC3。这些接口都没有 SLA。</p>
       <p>复用的 WeatherClock 代码（RLCD 显示驱动、gzip、captive DNS、Wi-Fi/NVS 布局与部分配网流程）按 <em>ESP32-S3 RLCD 4.2 Weather Clock Non-Commercial Source License</em> 提供，仅允许个人、教育、研究和其他非商业用途。其他第三方许可：</p>
       <ul>
         <li><a href="licenses/WeatherClock-LICENSE.txt">WeatherClock Non-Commercial License</a> · <a href="licenses/WeatherClock-THIRD_PARTY_NOTICES.md">WeatherClock Third-Party Notices</a></li>
